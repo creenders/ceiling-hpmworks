@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-SPaA/XvU8zw/EhP9Pb0xiwV/iP3lsTUxSHr1q/c1LlE=' 'sha256-bd/63OTTVepqx02Qim4jqkBZFPgQ4XVliqBYq5TRiao='; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none';">
+<title>HPM Works · Private document</title>
+<style>/* Layout: Compare the plan and one full field view, then the tile options. */
+:root {
+  --bg: #f3f5f4;  --panel: #ffffff;  --ink: #17211d;  --muted: #5c6a64;  --line: #d6ddd9;
+  --spruce: #1f5d4a;  --spruce-soft: #e2efe9;      /* the accent: links, headings' rule, the thing to look at */
+  --amber: #8a5a00;   --amber-soft: #fbefd2;       /* needs attention, due soon, not checked */
+  --red: #a23324;     --red-soft: #f8e4e0;         /* wrong, failed, at risk */
+  --blue: #24507f;    --blue-soft: #e3ecf6;        /* information, a lead, not yet real */
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111715; --panel: #1a2320; --ink: #e7eeea; --muted: #9aaaa3; --line: #2e3b36;
+    --spruce: #7fcfb2; --spruce-soft: #1c332b; --amber: #f0c060; --amber-soft: #3a2e12;
+    --red: #f09a8c; --red-soft: #3d1f1a; --blue: #9cc3ee; --blue-soft: #1b2c40;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111715; --panel: #1a2320; --ink: #e7eeea; --muted: #9aaaa3; --line: #2e3b36;
+  --spruce: #7fcfb2; --spruce-soft: #1c332b; --amber: #f0c060; --amber-soft: #3a2e12;
+  --red: #f09a8c; --red-soft: #3d1f1a; --blue: #9cc3ee; --blue-soft: #1b2c40;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5;
+       padding-block: 28px 56px; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 22px; text-wrap: balance; margin: 0 0 4px; }
+h3 { font-family: var(--display); font-size: 17px; margin: 0 0 6px; }
+.sub { color: var(--muted); max-width: 68ch; }
+.stamp { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+*{box-sizing:border-box}body{margin:0;display:grid;min-height:100dvh;place-items:center}main{max-width:35rem;padding:24px}h1{font-size:34px;color:var(--ink)}p{font-size:17px;line-height:1.55;color:var(--muted)}</style>
+</head><body><main><h1>Private document</h1><p id="status" role="status">Open the complete invitation link to see this document. This address on its own doesn’t include the invitation.</p><noscript>Use a browser with JavaScript enabled to open the invitation.</noscript></main><script>(async()=>{
+ const notice=document.getElementById('status');
+ if(location.origin!=='https://ceiling.hpmworks.com'&&location.hostname!=='127.0.0.1')return;
+ const key=location.hash.slice(1);
+ if(!/^[A-Za-z0-9_-]{43}$/.test(key))return;
+ if(!globalThis.crypto?.subtle||typeof DecompressionStream!=='function'){notice.textContent='Open the full invitation in a current version of Safari, Chrome or Edge.';return}
+ notice.textContent='Opening your document…';
+ try{
+ const bytes=Uint8Array.from(atob(key.replaceAll('-','+').replaceAll('_','/')+'='),x=>x.charCodeAt(0));
+ const response=await fetch('./field-8cb1589fbc986ea7.bin',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+ if(!response.ok)throw Error('Unavailable');
+ const d=new Uint8Array(await response.arrayBuffer());
+ const material=await crypto.subtle.importKey('raw',bytes,{name:'PBKDF2'},false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:250000,salt:d.subarray(0,16)},material,{name:'AES-GCM',length:256},false,['decrypt']);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(16,28),additionalData:new TextEncoder().encode('ceiling.hpmworks.com/field-document/v1')},k,d.subarray(28));
+ const body=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ if(!body.startsWith('<!doctype html>'))throw Error('Unknown format');
+ document.open();document.write(body);document.close();
+ const jump=document.querySelector('.mobileTitle');
+ if(jump)jump.addEventListener('click',e=>{e.preventDefault();document.getElementById('plan').scrollIntoView({block:'start'})});
+ }catch{notice.textContent='This invitation could not open. Try the full original link again, including the part after the #.'}
+})();</script></body></html>
